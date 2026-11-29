@@ -122,7 +122,7 @@ DrawTitleCardWorldImage:
 	CMP #6
 	BEQ loc_BANKA_8392 ; Special case for World 7's title card
 
-	LDA #$25
+	LDA #$21
 	STA byte_RAM_0
 	LDA #$C8
 	STA byte_RAM_1

@@ -3,12 +3,6 @@ InitTitleCard:
 
 	JSR DisableNMI
 
-	; Set the scrolling mirror over to the right side...
-	; This Isn't quiiite correct, and causes a bunch of
-	; crud to show on the very left pixel -- residue
-	; from the character select screen
-;	LDA #$FF
-;	STA PPUScrollXMirror
 	JSR ChangeTitleCardCHR
 
 ; Flip who is playing here! If we are playing with the traditional mode
@@ -31,23 +25,19 @@ SetCurrentCharacterCard:
 
 	JSR HideAllSprites
 
-	JSR WaitForNMI
+;	JSR WaitForNMI
 
 	LDA #ScreenUpdateBuffer_TitleCard
 	STA ScreenUpdateIndex
 
 	JSR WaitForNMI
 
-;	LDA #ScreenUpdateBuffer_TitleCardLeftover
-;	STA ScreenUpdateIndex
-;	JSR WaitForNMI
-
 	JSR DrawTitleCardWorldImage ; TODO unroll change?
 
   JSR DisplayLevelTitleCardText
-;  LDY #$25
-;  LDX #$48
-;  JSR PrintExtraLifeTextTitleCard
+  LDY #$21
+  LDX #$48
+  JSR PrintExtraLifeTextTitleCard
 
 	JSR WaitForNMI_TurnOnPPU
 

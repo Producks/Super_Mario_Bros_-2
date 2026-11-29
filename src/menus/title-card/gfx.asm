@@ -29,78 +29,72 @@ World7TitleCard:
 	.db $A9, $AD, $AB, $AD, $AB, $AD, $AB, $AD, $AB, $AD, $AB, $AD, $AB, $AD, $AB, $AF ; $70
 	.db $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB ; $80
 	.db $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB, $FB ; $90
+
 ; This draws two columns of black tiles along the right side of the nametable to the left of the
 ; title card, which was the character/level select in Doki Doki Panic. In SMB2, it remains unused.
 PPUBuffer_TitleCardLeftover:
-	.db $20, $1E, $9E
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $20, $1F, $9E
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $23, $C7, $01, $00
-	.db $23, $CF, $01, $00
-	.db $23, $D7, $01, $00
-	.db $23, $DF, $01, $00
-	.db $23, $E7, $01, $00
-	.db $23, $EF, $01, $00
-	.db $23, $F7, $01, $00
-	.db $23, $FF, $01, $00
-	.db $00
 
 PPUBuffer_TitleCard:
-	.db $24, $00, $60, $FF
-	.db $24, $20, $60, $FF
-	.db $24, $40, $60, $FF
-	.db $24, $60, $60, $FF
-	.db $27, $40, $60, $FF
-	.db $27, $60, $60, $FF
-	.db $27, $80, $60, $FF
-	.db $27, $A0, $60, $FF
-	.db $24, $80, $D6, $FF
-	.db $24, $81, $D6, $FF
-	.db $24, $82, $D6, $FF
-	.db $24, $9D, $D6, $FF
-	.db $24, $9E, $D6, $FF
-	.db $24, $9F, $D6, $FF
-	.db $24, $83, $01, $D0
-	.db $24, $9C, $01, $D8
-	.db $24, $84, $58, $FB
-	.db $24, $A3, $D4, $D1
-	.db $24, $BC, $D4, $D7
-	.db $24, $A4, $58, $FB
-	.db $24, $C4, $58, $FB
-	.db $24, $E4, $58, $FB
-	.db $25, $04, $58, $FB
-	.db $25, $24, $58, $FB
-	.db $25, $44, $58, $FB
-	.db $25, $64, $58, $FB
-	.db $25, $84, $58, $FB
-	.db $25, $A4, $58, $FB
-	.db $25, $C4, $58, $FB
-	.db $25, $E4, $58, $FB
-	.db $26, $04, $58, $FB
-	.db $26, $24, $58, $FB
-	.db $26, $44, $58, $FB
-	.db $26, $64, $58, $FB
-	.db $26, $84, $58, $FB
-	.db $26, $A4, $58, $FB
-	.db $26, $C4, $58, $FB
-	.db $26, $E4, $58, $FB
-	.db $27, $23, $01, $D2
-	.db $27, $3C, $01, $D6
-	.db $27, $24, $58, $D3
-	.db $27, $C8, $08
-	.db $44, $FF, $BF, $AF, $AF, $AF, $FF, $11
-	.db $27, $D0, $10
-	.db $44, $BF, $AF, $AF, $AF, $AF, $EF, $11, $44, $FF, $FF, $FF, $FF, $FF, $FF, $11
-	.db $27, $E0, $10
-	.db $44, $FF, $FF, $FF, $FF, $FF, $FF, $11, $44, $FF, $FF, $FF, $FF, $FF, $AF, $11
-	.db $27, $F0, $08
-	.db $44, $05, $05, $05, $05, $05, $05, $01
-	.db $27, $04, $58, $FB
+	.db $20, $00, $60, $FF
+	.db $20, $20, $60, $FF
+	.db $20, $40, $60, $FF
+	.db $20, $60, $60, $FF
+	.db $23, $40, $60, $FF
+	.db $23, $60, $60, $FF
+	.db $23, $80, $60, $FF
+	.db $23, $A0, $60, $FF
+	.db $20, $80, $D6, $FF
+	.db $20, $81, $D6, $FF
+	.db $20, $82, $D6, $FF
+	.db $20, $9D, $D6, $FF
+	.db $20, $9E, $D6, $FF
+	.db $20, $9F, $D6, $FF
+	.db $20, $83, $01, $D0
+	.db $20, $9C, $01, $D8
+	.db $20, $84, $58, $FB
+	.db $20, $A3, $D4, $D1
+	.db $20, $BC, $D4, $D7
+	.db $20, $A4, $58, $FB
+	.db $20, $C4, $58, $FB
+	.db $20, $E4, $58, $FB
+	.db $21, $04, $58, $FB
+	.db $21, $24, $58, $FB
+	.db $21, $44, $58, $FB
+	.db $21, $64, $58, $FB
+	.db $21, $84, $58, $FB
+	.db $21, $A4, $58, $FB
+	.db $21, $C4, $58, $FB
+	.db $21, $E4, $58, $FB
+	.db $22, $04, $58, $FB
+	.db $22, $24, $58, $FB
+	.db $22, $44, $58, $FB
+	.db $22, $64, $58, $FB
+	.db $22, $84, $58, $FB
+	.db $22, $A4, $58, $FB
+	.db $22, $C4, $58, $FB
+	.db $22, $E4, $58, $FB
+	.db $23, $23, $01, $D2
+	.db $23, $3C, $01, $D6
+	.db $23, $24, $58, $D3
 
-  
+  .db $23, $C0, $48, $00
+
+	.db $23, $C8, $08
+	.db $44, $FF, $BF, $AF, $AF, $AF, $FF, $11
+
+	.db $23, $D0, $10
+	.db $44, $BF, $AF, $AF, $AF, $AF, $EF, $11, $44, $FF, $FF, $FF, $FF, $FF, $FF, $11
+
+	.db $23, $E0, $10
+	.db $44, $FF, $FF, $FF, $FF, $FF, $FF, $11, $44, $FF, $FF, $FF, $FF, $FF, $AF, $11
+
+	.db $23, $F0, $08
+	.db $44, $05, $05, $05, $05, $05, $05, $01
+
+  .db $23, $F8, $48, $00
+
+	.db $23, $04, $58, $FB ; TODO check if I can remove this?
+
 	.db $00
 
 TitleCardPalettes:
@@ -120,12 +114,12 @@ PPUBuffer_PauseExtraLife:
 
 TitleCardText:
 	; Level indicator dots
-	.db $25, $0E, $07
+	.db $21, $0E, $07
 	.db $FB, $FB, $FB, $FB, $FB, $FB, $FB
 
 TitleCardWorldText:
 	; WORLD  1-1
-	.db $24, $CA, $0B
+	.db $20, $CA, $0B
 	.db $FB, $F0, $E8, $EB, $E5, $DD, $FB, $FB, $D1, $F3, $D1
 	.db $00
 
