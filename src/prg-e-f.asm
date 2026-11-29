@@ -219,7 +219,7 @@ DisplayLevelTitleCardAndMore:
 	LDA #PRGBank_A_B
 	JSR ChangeMappedPRGBank
 
-  JSR InitTitleCard
+  JSR TitleCardAfterCharSelect
 
 PreStartLevel:
 	JSR SetStack100Gameplay
@@ -807,14 +807,16 @@ ShowCardAfterTransition:
 
 	LDA #$FF
 	STA CurrentMusicIndex
+
+; Setup title card with extra life text?
 	; Draw EXTRA LIFE text near top of card
-	LDA #$25
-	STA TitleCard_ExtraLife_DrawAddress
-	LDA #$48
-	STA TitleCard_ExtraLife_DrawAddress + 1
-	LDA #ScreenUpdateBuffer_TitleCardLeftover
-	STA CardScreenUpdateIndex
-	JSR PauseScreen_Card
+;	LDA #$25
+;	STA TitleCard_ExtraLife_DrawAddress
+;	LDA #$48
+;	STA TitleCard_ExtraLife_DrawAddress + 1
+;	LDA #ScreenUpdateBuffer_TitleCardLeftover
+;	STA CardScreenUpdateIndex
+;	JSR PauseScreen_Card
 
 AfterDeathJump:
   LDA SettingsTitleScreen

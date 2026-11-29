@@ -1,11 +1,52 @@
-InitTitleCard:	
+;
+; Setup the base title card drawing here. All variations of the title card should call this!
+;
+SetupBaseInitTitleCard:
   JSR WaitForNMI_TurnOffPPU
 
 	JSR DisableNMI
 
 	JSR ChangeTitleCardCHR
 
-; Flip who is playing here! If we are playing with the traditional mode
+	JSR EnableNMI
+
+	JSR HideAllSprites
+
+  LDA #ScreenUpdateBuffer_TitleCard
+	STA ScreenUpdateIndex
+
+	JSR WaitForNMI
+
+  JSR DisplayLevelTitleCardText
+
+  JMP WaitForNMI
+
+; Color Fade in for the title card. Should be used by all title card.
+SetupColorFadeInTitleCard:
+	LDY #$1F
+DisplayLevelTitleCardAndMore_TitleCardPaletteLoop:
+	LDA TitleCardPalettes, Y
+	STA PaletteFadeOutBuffer, Y
+	DEY
+	BPL DisplayLevelTitleCardAndMore_TitleCardPaletteLoop
+
+  LDA #RTS_OPCODE ; TODO check if RTS is already set...
+  STA FadeOptionalFuncOP
+
+  LDA #FadeIn
+  JMP ColorFade
+
+; --------------------------------------------------------------------
+
+TitleCardAfterCharSelect:
+  JSR SetupBaseInitTitleCard
+
+	JSR CopyGeneralData_Mutable
+
+	JSR DrawTitleCardWorldImage ; TODO unroll change?
+
+	JSR RestorePlayerToFullHealth
+
 TraditionalPlayerSwap:
   LDA GamePlayMode
   CMP #kTraditionalMode
@@ -18,44 +59,9 @@ SetCurrentCharacterCard:
   LDY CurrentPlayer
   LDA CurrentcharacterPOne, Y ; Added setter here, BUG BUG check in the future if this cover all cases
   STA CurrentCharacter
+  
+  JSR SetupColorFadeInTitleCard
 
-	JSR CopyGeneralData_Mutable
-
-	JSR EnableNMI
-
-	JSR HideAllSprites
-
-;	JSR WaitForNMI
-
-	LDA #ScreenUpdateBuffer_TitleCard
-	STA ScreenUpdateIndex
-
-	JSR WaitForNMI
-
-	JSR DrawTitleCardWorldImage ; TODO unroll change?
-
-  JSR DisplayLevelTitleCardText
-  LDY #$21
-  LDX #$48
-  JSR PrintExtraLifeTextTitleCard
-
-	JSR WaitForNMI_TurnOnPPU
-
-	LDY #$1F
-DisplayLevelTitleCardAndMore_TitleCardPaletteLoop:
-	LDA TitleCardPalettes, Y
-	STA PaletteFadeOutBuffer, Y
-	DEY
-	BPL DisplayLevelTitleCardAndMore_TitleCardPaletteLoop
-
-  LDA #RTS_OPCODE ; TODO check if RTS is already set...
-  STA FadeOptionalFuncOP
-
-  LDA #FadeIn
-  JSR ColorFade
-
-	JSR RestorePlayerToFullHealth
-
-	; Pause for the title card
-	LDA #$50
+InitTitleCard:
+  LDA #$50
   JSR DelayFrames
