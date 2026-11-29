@@ -55,10 +55,10 @@ DumpCharacterSelectPaletteLoop:
 	STA ScreenUpdateIndex
 	JSR WaitForNMI
 
-	LDA #ScreenUpdateBuffer_TitleCard
-	STA ScreenUpdateIndex
-
-	JSR WaitForNMI
+;	LDA #ScreenUpdateBuffer_TitleCard
+;	STA ScreenUpdateIndex
+;
+;	JSR WaitForNMI
 
 	JSR DisableNMI
 

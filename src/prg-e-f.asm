@@ -51,83 +51,6 @@ ScreenUpdateBufferPointers:
 	.dw PPUBuffer_PauseExtraLife
 	.dw PPUBuffer_BonusChanceLayout
 
-PPUBuffer_TitleCard:
-	.db $24, $00, $60, $FF
-	.db $24, $20, $60, $FF
-	.db $24, $40, $60, $FF
-	.db $24, $60, $60, $FF
-	.db $27, $40, $60, $FF
-	.db $27, $60, $60, $FF
-	.db $27, $80, $60, $FF
-	.db $27, $A0, $60, $FF
-	.db $24, $80, $D6, $FF
-	.db $24, $81, $D6, $FF
-	.db $24, $82, $D6, $FF
-	.db $24, $9D, $D6, $FF
-	.db $24, $9E, $D6, $FF
-	.db $24, $9F, $D6, $FF
-	.db $24, $83, $01, $D0
-	.db $24, $9C, $01, $D8
-	.db $24, $84, $58, $FB
-	.db $24, $A3, $D4, $D1
-	.db $24, $BC, $D4, $D7
-	.db $24, $A4, $58, $FB
-	.db $24, $C4, $58, $FB
-	.db $24, $E4, $58, $FB
-	.db $25, $04, $58, $FB
-	.db $25, $24, $58, $FB
-	.db $25, $44, $58, $FB
-	.db $25, $64, $58, $FB
-	.db $25, $84, $58, $FB
-	.db $25, $A4, $58, $FB
-	.db $25, $C4, $58, $FB
-	.db $25, $E4, $58, $FB
-	.db $26, $04, $58, $FB
-	.db $26, $24, $58, $FB
-	.db $26, $44, $58, $FB
-	.db $26, $64, $58, $FB
-	.db $26, $84, $58, $FB
-	.db $26, $A4, $58, $FB
-	.db $26, $C4, $58, $FB
-	.db $26, $E4, $58, $FB
-	.db $27, $23, $01, $D2
-	.db $27, $3C, $01, $D6
-	.db $27, $24, $58, $D3
-	.db $27, $C8, $08
-	.db $44, $FF, $BF, $AF, $AF, $AF, $FF, $11
-	.db $27, $D0, $10
-	.db $44, $BF, $AF, $AF, $AF, $AF, $EF, $11, $44, $FF, $FF, $FF, $FF, $FF, $FF, $11
-	.db $27, $E0, $10
-	.db $44, $FF, $FF, $FF, $FF, $FF, $FF, $11, $44, $FF, $FF, $FF, $FF, $FF, $AF, $11
-	.db $27, $F0, $08
-	.db $44, $05, $05, $05, $05, $05, $05, $01
-	.db $27, $04, $58, $FB
-	.db $00
-
-; nametable attribute data
-PPUBuffer_PauseExtraLife:
-	.db $27, $EA, $05
-	.db $AA, $AA, $AA, $AA, $AA
-
-; This draws two columns of black tiles along the right side of the nametable to the left of the
-; title card, which was the character/level select in Doki Doki Panic. In SMB2, it remains unused.
-PPUBuffer_TitleCardLeftover:
-	.db $20, $1E, $9E
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $20, $1F, $9E
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-	.db $23, $C7, $01, $00
-	.db $23, $CF, $01, $00
-	.db $23, $D7, $01, $00
-	.db $23, $DF, $01, $00
-	.db $23, $E7, $01, $00
-	.db $23, $EF, $01, $00
-	.db $23, $F7, $01, $00
-	.db $23, $FF, $01, $00
-	.db $00
-
 ; This table defines which level starts each world.
 ; The difference between the value of each world indicates how many worlds are
 ; in the level, which is why there is a slot for an 8th world, even though no
@@ -157,16 +80,6 @@ BonusChanceVeggieSprite:
 BonusChanceSnifitSprite:
 	.db $5F, $01, $01, $58
 	.db $5F, $03, $01, $60
-
-TitleCardPalettes:
-	.db $38, $30, $1A, $0F
-	.db $38, $38, $0F, $0F
-	.db $38, $17, $17, $38
-	.db $38, $28, $18, $08
-	.db $38, $30, $27, $01
-	.db $38, $37, $27, $06
-	.db $38, $25, $36, $06
-	.db $38, $12, $36, $01
 
 BonusChanceSpritePalettes:
 	.db $0F, $37, $16, $0F
@@ -216,7 +129,6 @@ SetBlackAndWhitePalette_Loop:
 	BCC SetBlackAndWhitePalette_Loop
 
 	RTS
-
 
 SetScrollXYTo0:
 	LDA #$00
@@ -271,85 +183,6 @@ EnableNMI_PauseTitleCard:
 
 	JMP WaitForNMI
 
-
-;
-; Draws world info for the title card and pause screens
-;
-; ##### Input
-; - `X`: CurrentWorld
-; - `Y`: CurrentLevel (not actually used)
-;
-DisplayLevelTitleCardText:
-	; Level number (unused)
-	; In Doki Doki Panic, this was displayed as a page number, keeping with
-	; the storybook motif.
-	INY
-	TYA
-	JSR GetTwoDigitNumberTiles
-
-	; World number
-	INX
-	TXA
-	ORA #$D0
-	STA TitleCard_World
-
-	; Extra Life number
-	LDY ExtraLives
-	DEY
-	TYA
-	JSR GetTwoDigitNumberTiles
-	STY TitleCard_Lives
-	STA TitleCard_Lives + 1
-
-	; Reset level dots
-	LDY #$06
-	LDA #$FB
-DisplayLevelTitleCardText_ResetLevelDotsLoop:
-	STA TitleCard_LevelDots, Y ; writes to $7171
-	DEY
-	BPL DisplayLevelTitleCardText_ResetLevelDotsLoop
-
-	; Level number
-	LDY CurrentWorld
-	LDA CurrentLevel
-	SEC
-	SBC WorldStartingLevel, Y
-	STA CurrentLevelRelative
-	CLC
-	ADC #$D1
-	STA TitleCard_Level
-
-	; Use the difference between the starting level of the next world and this
-	; world to determine how many dots to show for the levels in the world.
-	LDA WorldStartingLevel + 1, Y
-	SEC
-	SBC WorldStartingLevel, Y
-	STA byte_RAM_3
-
-	; Level dots
-	LDX #$00
-	LDY #$00
-DisplayLevelTitleCardText_DrawLevelDotsLoop:
-	LDA #$FD ; other level
-	CPX CurrentLevelRelative
-	BNE DisplayLevelTitleCardText_DrawLevelDot
-
-	LDA #$F6 ; current level
-
-DisplayLevelTitleCardText_DrawLevelDot:
-	STA TitleCard_LevelDots, Y
-	INY
-	INY
-	INX
-	CPX byte_RAM_3
-	BCC DisplayLevelTitleCardText_DrawLevelDotsLoop
-
-	; Draw the card
-	LDA #ScreenUpdateBuffer_RAM_TitleCardText
-	STA ScreenUpdateIndex
-	RTS
-
-
 ;
 ; It's game time, pal
 ;
@@ -383,73 +216,10 @@ InitializeSomeLevelStuff:
 ; the world tiles, PRG banks A/B, and copying character data
 ;
 DisplayLevelTitleCardAndMore:
-	JSR WaitForNMI_TurnOffPPU
-
-	JSR DisableNMI
-
-	; Set the scrolling mirror over to the right side...
-	; This Isn't quiiite correct, and causes a bunch of
-	; crud to show on the very left pixel -- residue
-	; from the character select screen
-	LDA #$FF
-	STA PPUScrollXMirror
-	JSR ChangeTitleCardCHR
-
 	LDA #PRGBank_A_B
 	JSR ChangeMappedPRGBank
 
-; Flip who is playing here! If we are playing with the traditional mode
-TraditionalPlayerSwap:
-  LDA GamePlayMode
-  CMP #kTraditionalMode
-  BNE SetCurrentCharacterCard
-  LDA CurrentPlayer
-  EOR #$01
-  STA CurrentPlayer
-
-SetCurrentCharacterCard:
-  LDY CurrentPlayer
-  LDA CurrentcharacterPOne, Y ; Added setter here, BUG BUG check in the future if this cover all cases
-  STA CurrentCharacter
-
-	JSR CopyGeneralData_Mutable
-
-	JSR EnableNMI
-
-	JSR HideAllSprites
-
-	JSR WaitForNMI
-
-	LDA #ScreenUpdateBuffer_TitleCardLeftover
-	STA ScreenUpdateIndex
-	JSR WaitForNMI
-
-	JSR DrawTitleCardWorldImage
-
-	JSR WaitForNMI_TurnOnPPU
-
-	LDY #$1F
-DisplayLevelTitleCardAndMore_TitleCardPaletteLoop:
-	LDA TitleCardPalettes, Y
-	STA PaletteFadeOutBuffer, Y
-	DEY
-	BPL DisplayLevelTitleCardAndMore_TitleCardPaletteLoop
-
-  LDA #RTS_OPCODE ; TODO check if RTS is already set...
-  STA FadeOptionalFuncOP
-
-  LDA #FadeIn
-  JSR ColorFade
-
-	JSR RestorePlayerToFullHealth
-
-	; Pause for the title card
-	LDA #$50
-  JSR DelayFrames
-
-  JSR BlackOutDSTPaletterBuffer
-  LDA #FadeOut
-  JSR ColorFade
+  JSR InitTitleCard
 
 PreStartLevel:
 	JSR SetStack100Gameplay
@@ -1054,8 +824,6 @@ AfterDeathJump:
 	JMP StartLevelAfterTitleCard
 CharRespawn:
 	JMP CharacterSelectMenu
-
-
 
 ResetAreaAndProcessGameMode_NotTitleCard:
 	LDA #PlayerHealth_2_HP
