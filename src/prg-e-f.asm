@@ -152,10 +152,6 @@ ResetScreenForTitleCard:
 
 	JSR SetScrollXYTo0
 
-	LDA #ScreenUpdateBuffer_RAM_TitleCardPalette
-	STA ScreenUpdateIndex
-	JSR WaitForNMI
-
 	LDA #VMirror
 	JSR ChangeNametableMirroring
 
@@ -821,11 +817,18 @@ ShowCardAfterTransition:
 AfterDeathJump:
   LDA SettingsTitleScreen
   AND #AllStarsRespawn
-  BNE CharRespawn
-
-	JMP StartLevelAfterTitleCard
-CharRespawn:
+  BEQ DisplayTitleCardRespawn
 	JMP CharacterSelectMenu
+
+
+DisplayTitleCardRespawn:
+	LDA #PRGBank_A_B
+	JSR ChangeMappedPRGBank
+
+  JSR TitleCardRespawn
+
+  JSR PreStartLevel
+  JMP StartLevel
 
 ResetAreaAndProcessGameMode_NotTitleCard:
 	LDA #PlayerHealth_2_HP

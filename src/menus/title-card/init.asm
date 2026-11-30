@@ -2,6 +2,9 @@
 ; Setup the base title card drawing here. All variations of the title card should call this!
 ;
 SetupBaseInitTitleCard:
+	LDA #Stack100_Menu
+	STA StackArea
+
   JSR WaitForNMI_TurnOffPPU
 
 	JSR DisableNMI
@@ -37,6 +40,16 @@ DisplayLevelTitleCardAndMore_TitleCardPaletteLoop:
   JMP ColorFade
 
 ; --------------------------------------------------------------------
+TitleCardRespawn:
+  JSR ResetScreenForTitleCard
+  JSR EnableNMI
+
+  JSR SetupBaseInitTitleCard
+  JSR CopyGeneralData_Mutable
+  JSR DrawTitleCardWorldImage ; TODO unroll change?
+  JSR RestorePlayerToFullHealth
+  JSR SetupColorFadeInTitleCard
+  JMP InitTitleCard
 
 TitleCardAfterCharSelect:
   JSR SetupBaseInitTitleCard
