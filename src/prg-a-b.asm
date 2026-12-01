@@ -339,11 +339,6 @@ BonusChanceText_PLAYER_1UP:
 	.db $E9, $E5, $DA, $F2, $DE, $EB, $FB, $FB, $D1, $EE, $E9 ; PLAYER  1UP
 	.db $00
 
-Text_PAUSE:
-	.db $25, $ED, $05
-	.db $E9, $DA, $EE, $EC, $DE ; PAUSE
-	.db $27, $DB, $02, $AA, $AA ; attribute data
-	.db $00
 
 ; Erases NO BONUS / PUSH (A) BUTTON / PLAYER 1UP
 BonusChanceText_Message_Erase:
@@ -362,10 +357,19 @@ BonusChanceText_Message_Erase_Unused:
 	.db $22, $EB, $4B, $FB
 	.db $00
 
-Text_PAUSE_Erase:
-	.db $25, $ED, $05
-	.db $FB, $FB, $FB, $FB, $FB
+
+Text_PAUSE:
+	.db $21, $ED, $05
+	.db $E9, $DA, $EE, $EC, $DE ; PAUSE
+	.db $23, $DB, $02, $AA, $AA ; attribute data
 	.db $00
+
+Text_PAUSE_Erase:
+	.db $21, $ED, $05
+	.db $FB, $FB, $FB, $FB, $FB
+	.db $23, $DB, $02, $AA, $AA ; attribute data
+	.db $00
+
 
 Text_WARP:
 	.db $21, $8E, $04, $F0, $DA, $EB, $E9

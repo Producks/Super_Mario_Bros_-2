@@ -40,6 +40,26 @@ DisplayLevelTitleCardAndMore_TitleCardPaletteLoop:
   JMP ColorFade
 
 ; --------------------------------------------------------------------
+PauseTitleCardInit:
+	JSR WaitForNMI_TurnOffPPU ; Remove when the gameplay fade?
+
+	JSR StashScreenScrollPosition
+	JSR ResetScreenForTitleCard
+  JSR EnableNMI
+  JSR SetupBaseInitTitleCard
+
+  JSR SetupColorFadeInTitleCard
+
+  LDA CardScreenUpdateIndex
+	STA ScreenUpdateIndex
+	JSR WaitForNMI
+
+  ; used when running sound queues
+	LDA #Stack100_Pause
+	STA StackArea
+
+  JMP PauseTitlecardLoop
+
 TitleCardRespawn:
   JSR ResetScreenForTitleCard
   JSR EnableNMI

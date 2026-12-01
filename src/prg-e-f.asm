@@ -527,69 +527,17 @@ VerticalLevel_CheckTransition:
 ; Pauses the game
 ;
 ShowPauseScreen:
-IFNDEF RESPAWN_INSTEAD_OF_DEATH
-	JSR PauseScreen_ExtraLife
-ELSE
-	JMP PauseRespawn
-ENDIF
+  LDA #PRGBank_A_B
+  JSR ChangeMappedPRGBank
+  JSR PauseTitleCardInit
 
-SetStack100Pause:
-	; used when running sound queues
-	LDA #Stack100_Pause
-	STA StackArea
-
-PauseScreenLoop:
-	LDA #$0E
-	STA byte_RAM_6
-
-DoSuicideCheatCheck:
-	JSR WaitForNMI_TurnOnPPU
-
-	LDA PlayerState ; Check if the player is already dying
-	CMP #PlayerState_Dying
-	BEQ PauseScreenExitCheck ; If so, skip the suicide code check
-
-	LDA Player2JoypadHeld ; Check for suicide code
-	CMP #ControllerInput_Up | ControllerInput_B | ControllerInput_A ; Up + A + B
-	BNE PauseScreenExitCheck ; Not being held! Nothing to see here
-
-	JSR KillPlayer ; KILL THYSELF
-
-PauseScreenExitCheck:
-  LDA CurrentPlayer
-  BEQ CheckPauseInputPauseScreen
-  LDA Player2JoypadPress
-  STA Player1JoypadPress
-
-CheckPauseInputPauseScreen:
-	LDA Player1JoypadPress
-	AND #ControllerInput_Start
-	BNE HidePauseScreen
-
-	DEC byte_RAM_6
-	BPL DoSuicideCheatCheck
-
-	INC byte_RAM_7
-	LDA byte_RAM_7
-	AND #$01
-	CLC
-	ADC #$0D ; Will use either $0D or $0E from the update index pointers
-	STA ScreenUpdateIndex ; @TODO I assume this is what blinks "PAUSE"
-	JMP PauseScreenLoop
-
-;
-; Unpauses the game
-;
-HidePauseScreen:
-	JSR WaitForNMI_TurnOffPPU
 
 IFDEF RESET_CHR_LATCH
 	LDA #$00
 	STA ResetCHRLatch
 ENDIF
 
-	JSR LoadWorldCHRBanks
-
+HidePauseScreen:
 	LDA #PRGBank_6_7
 	JSR ChangeMappedPRGBank
 
@@ -804,22 +752,11 @@ ShowCardAfterTransition:
 	LDA #$FF
 	STA CurrentMusicIndex
 
-; Setup title card with extra life text?
-	; Draw EXTRA LIFE text near top of card
-;	LDA #$25
-;	STA TitleCard_ExtraLife_DrawAddress
-;	LDA #$48
-;	STA TitleCard_ExtraLife_DrawAddress + 1
-;	LDA #ScreenUpdateBuffer_TitleCardLeftover
-;	STA CardScreenUpdateIndex
-;	JSR PauseScreen_Card
-
 AfterDeathJump:
   LDA SettingsTitleScreen
   AND #AllStarsRespawn
   BEQ DisplayTitleCardRespawn
 	JMP CharacterSelectMenu
-
 
 DisplayTitleCardRespawn:
 	LDA #PRGBank_A_B
@@ -845,7 +782,6 @@ ResetAreaAndProcessGameMode_NotTitleCard:
 	BEQ DoGameOverStuff
 
 	JMP ResetAreaAndProcessGameMode_NotGameOver
-
 
 DoGameOverStuff:
 	STY PlayerCurrentSize
@@ -1417,58 +1353,6 @@ BonusChanceUpdateBuffer_NO_BONUS:
 BonusChanceUpdateBuffer_PLAYER_1UP:
 	.db ScreenUpdateBuffer_RAM_Player1UpText
 	.db ScreenUpdateBuffer_RAM_EraseBonusMessageText
-
-
-;
-; Displays extra life info on the pause screen
-;
-PauseScreen_ExtraLife:
-	LDA #ScreenUpdateBuffer_PauseExtraLife
-	STA CardScreenUpdateIndex
-	; Draw EXTRA LIFE text near bottom of card
-	LDA #$26
-	STA TitleCard_ExtraLife_DrawAddress
-	LDA #$C8
-	STA TitleCard_ExtraLife_DrawAddress + 1
-
-;
-; Loads the palette and graphics for the pause screen to display
-;
-PauseScreen_Card:
-	JSR WaitForNMI_TurnOffPPU
-
-	JSR ChangeTitleCardCHR
-
-	LDA #PRGBank_0_1
-	JSR ChangeMappedPRGBank
-
-	JSR StashScreenScrollPosition
-
-	; Load title card palette
-	LDY #$23
-PauseScreen_Card_Loop:
-	LDA TitleCardPalettes, Y
-	STA PPUBuffer_TitleCardPalette, Y
-	DEY
-	BPL PauseScreen_Card_Loop
-
-PauseScreen_Card_ScreenReset:
-	JSR ResetScreenForTitleCard
-
-	JSR EnableNMI_PauseTitleCard
-
-	LDX CurrentWorld
-	LDY CurrentLevel
-	JSR DisplayLevelTitleCardText
-
-	LDA #$FF
-	STA PPUScrollXMirror
-	JSR WaitForNMI
-
-	LDA CardScreenUpdateIndex
-	STA ScreenUpdateIndex
-	JSR WaitForNMI
-
 
 EnableNMI:
 	LDA #PPUCtrl_Base2000 | PPUCtrl_WriteHorizontal | PPUCtrl_Sprite0000 | PPUCtrl_Background1000 | PPUCtrl_SpriteSize8x16 | PPUCtrl_NMIEnabled

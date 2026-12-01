@@ -343,36 +343,6 @@ locret_BANK0_81A0:
 ; ---------------------------------------------------------------------------
 	.db $01
 
-
-;
-; Stashes screen scrolling information so that it can be restored after leaving
-; the pause screen
-;
-StashScreenScrollPosition:
-	LDA PPUScrollYMirror
-	STA PPUScrollYMirror_Backup
-	LDA PPUScrollXMirror
-	STA PPUScrollXMirror_Backup
-	LDA PPUScrollYHiMirror
-	STA PPUScrollYHiMirror_Backup
-	LDA PPUScrollXHiMirror
-	STA PPUScrollXHiMirror_Backup
-	LDA ScreenYHi
-	STA ScreenYHi_Backup
-	LDA ScreenYLo
-	STA ScreenYLo_Backup
-	LDA ScreenBoundaryLeftHi
-	STA ScreenBoundaryLeftHi_Backup
-	LDA byte_RAM_E1
-	STA byte_RAM_517
-	LDA #$00
-	STA PPUScrollYMirror
-	STA PPUScrollXMirror
-	STA PPUScrollYHiMirror
-	STA PPUScrollXHiMirror
-	RTS
-
-
 RestoreScreenScrollPosition:
 	LDA PPUScrollYMirror_Backup
 	STA PPUScrollYMirror

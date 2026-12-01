@@ -5,3 +5,5 @@
 .include "src/menus/title-card/init.asm"
 
 .include "src/menus/title-card/quit.asm"
+
+.include "src/menus/title-card/loop.asm"
